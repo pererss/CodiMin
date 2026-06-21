@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>CodiMin Hub</title>
+    <!-- Заглушка для favicon, чтобы убрать ошибку 404 -->
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
     <style>
@@ -15,7 +17,7 @@
             --text-dark: #1e1e2f;
             --text-muted: #8e8e9f;
             
-            /* Сочные цвета редкости */
+            /* Цвета редкости */
             --rarity-common: #4ade80;
             --rarity-rare: #3b82f6;
             --rarity-epic: #a855f7;
@@ -39,7 +41,7 @@
             overflow: hidden;
         }
 
-        /* --- ЯРКИЙ ХЕДЕР --- */
+        /* --- ХЕДЕР --- */
         header {
             background: var(--primary-grad);
             padding: 16px;
@@ -107,7 +109,7 @@
             transition: width 0.3s ease;
         }
 
-        /* --- КОНТЕНТНЫЙ БЛОК --- */
+        /* --- КОНТЕНТ --- */
         .content-area {
             flex-grow: 1;
             overflow-y: auto;
@@ -130,7 +132,7 @@
             text-transform: uppercase;
         }
 
-        /* --- КАРТОЧКИ КЕЙСОВ --- */
+        /* --- КАРТОЧКИ --- */
         .grid-layout { display: flex; flex-direction: column; gap: 14px; }
 
         .bright-card {
@@ -143,7 +145,7 @@
             justify-content: space-between;
             align-items: center;
             cursor: pointer;
-            transition: transform 0.2s, border-color 0.2s;
+            transition: transform 0.2s;
         }
         .bright-card:active { transform: scale(0.98); }
 
@@ -166,7 +168,7 @@
             display: flex; align-items: center; gap: 4px;
         }
 
-        /* --- КРАШ ИГРА (РАКЕТА) --- */
+        /* --- РАКЕТА (CRASH) --- */
         .crash-area {
             background: linear-gradient(180deg, #1a1a2e, #161625);
             border-radius: 20px;
@@ -201,7 +203,7 @@
             border-radius: 12px; color: white; text-align: center; font-weight: 800; font-size: 16px;
         }
 
-        /* --- РУЛЕТКА (МОДАЛКА КЕЙСОВ) --- */
+        /* --- РУЛЕТКА --- */
         .pop-modal {
             position: fixed; top:0; left:0; width:100%; height:100%;
             background: rgba(30,30,47,0.85); backdrop-filter: blur(8px);
@@ -239,7 +241,7 @@
         .btn-ui:active { transform: scale(0.97); }
         .btn-ui.alt { background: #f0f2f5; color: var(--text-dark); box-shadow: none; border: 2px solid #e2e8f0; }
 
-        /* --- СКЛАД (ИНВЕНТАРЬ) --- */
+        /* --- СКЛАД --- */
         .inv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px; }
         .inv-box {
             background: white; border-radius: 14px; aspect-ratio: 1; display: flex; flex-direction: column;
@@ -250,7 +252,7 @@
         .inv-title { font-size: 9px; text-align: center; font-weight: 700; color: var(--text-dark); max-height: 22px; overflow: hidden; }
         .inv-val { position: absolute; bottom: 4px; right: 6px; font-size: 9px; font-weight: 900; color: #ff9800; }
 
-        /* --- ЕЖЕДНЕВНЫЙ СПИН --- */
+        /* --- КОЛЕСО УДАЧИ --- */
         .spin-container { text-align: center; padding: 20px; background: white; border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.03); }
         .wheel-box {
             width: 200px; height: 200px; border-radius: 50%; border: 6px solid #f0f2f5; margin: 20px auto;
@@ -260,7 +262,7 @@
         }
         .wheel-pointer { font-size: 32px; color: white; text-shadow: 0 2px 6px rgba(0,0,0,0.3); z-index: 5; }
 
-        /* --- АПГРЕЙД --- */
+        /* --- ЛАБОРАТОРИЯ --- */
         .up-wrapper { display: flex; flex-direction: column; gap: 16px; }
         .up-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         .up-box-slot {
@@ -271,7 +273,7 @@
         .up-box-slot.active-slot { border-style: solid; border-color: #7928ca; background: #faf5ff; }
         .up-box-slot i { font-size: 28px; margin-bottom: 6px; color: var(--text-muted); }
 
-        /* --- КВЕСТЫ (ЗАДАНИЯ) --- */
+        /* --- КВЕСТЫ --- */
         .quest-item {
             background: white; border-radius: 14px; padding: 14px; display: flex; justify-content: space-between; align-items: center;
             box-shadow: 0 4px 12px rgba(0,0,0,0.02); margin-bottom: 10px;
@@ -300,6 +302,7 @@
 </head>
 <body>
 
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
     <header>
         <div class="header-top">
             <div class="brand-logo">CodiMin</div>
@@ -309,18 +312,21 @@
             </div>
         </div>
         <div class="profile-bar">
-            <span id="rank-title">RANK 1</span>
+            <span id="rank-title">РАНГ 1</span>
             <div class="xp-track"><div class="xp-fill" id="xp-fill"></div></div>
         </div>
     </header>
 
+    <!-- ИГРОВАЯ ЗОНА -->
     <main class="content-area">
         
+        <!-- ЭКРАН 1: КЕЙСЫ -->
         <div id="screen-cases" class="screen active">
             <div class="section-title">Магазин кейсов</div>
             <div class="grid-layout" id="cases-box"></div>
         </div>
 
+        <!-- ЭКРАН 2: CRASH GAME -->
         <div id="screen-crash" class="screen">
             <div class="section-title">Терминал Х-Ракета</div>
             <div class="crash-area">
@@ -333,9 +339,10 @@
                     <button class="btn-ui" id="crash-action-btn" onclick="handleCrashAction()">СТАРТ</button>
                 </div>
             </div>
-            <p style="font-size:11px; text-align:center; color:var(--text-muted);">Успей нажать ЗАБРАТЬ до того, как ракета улетит в стратосферу!</p>
+            <p style="font-size:11px; text-align:center; color:var(--text-muted);">Успей нажать ЗАБРАТЬ до того, как ракета взорвется!</p>
         </div>
 
+        <!-- ЭКРАН 3: АПГРЕЙД -->
         <div id="screen-upgrade" class="screen">
             <div class="section-title">Лаборатория Синтеза</div>
             <div class="up-wrapper">
@@ -355,6 +362,7 @@
             </div>
         </div>
 
+        <!-- ЭКРАН 4: СПИН -->
         <div id="screen-spin" class="screen">
             <div class="section-title">Генератор Удачи</div>
             <div class="spin-container">
@@ -363,11 +371,13 @@
             </div>
         </div>
 
+        <!-- ЭКРАН 5: СКЛАД -->
         <div id="screen-inv" class="screen">
             <div class="section-title">Твой инвентарь</div>
             <div class="inv-grid" id="inv-grid"></div>
         </div>
 
+        <!-- ЭКРАН 6: КВЕСТЫ -->
         <div id="screen-quests" class="screen">
             <div class="section-title">Задания Центра управления</div>
             <div id="quests-list"></div>
@@ -375,6 +385,7 @@
 
     </main>
 
+    <!-- НИЖНЯЯ НАВИГАЦИЯ -->
     <nav>
         <div class="nav-tab active" onclick="navigate('screen-cases', this)"><i class="fa-solid fa-box"></i>Кейсы</div>
         <div class="nav-tab" onclick="navigate('screen-crash', this)"><i class="fa-solid fa-rocket"></i>Crash</div>
@@ -384,6 +395,7 @@
         <div class="nav-tab" onclick="navigate('screen-quests', this)"><i class="fa-solid fa-list-check"></i>Квесты</div>
     </nav>
 
+    <!-- МОДАЛКА ДРОПА -->
     <div class="pop-modal" id="roll-modal">
         <div class="pop-box">
             <h3 id="roll-title" style="font-weight:900;">Распаковка...</h3>
@@ -396,14 +408,15 @@
         </div>
     </div>
 
+    <!-- ОКНО ВЫБОРА ДЛЯ СИНТЕЗА -->
     <div class="selector-overlay" id="selector-overlay">
         <div class="section-title">Выбери предмет для лаборатории</div>
         <div class="inv-grid" id="selector-grid"></div>
         <button class="btn-ui alt" style="margin-top:20px;" onclick="closeItemSelector()">Отмена</button>
     </div>
 
+    <!-- ГЕЙМ-ДВИЖОК CODIMIN -->
     <script>
-        // ИГРОВЫЕ ПРЕДМЕТЫ
         const LOOT_DATABASE = {
             n1: { name: "Микрочип С-1", icon: "fa-microchip", rarity: "common", val: 60, color: "#4ade80" },
             n2: { name: "Кулер 80мм", icon: "fa-fan", rarity: "common", val: 90, color: "#4ade80" },
@@ -429,7 +442,6 @@
             { id: "q3", text: "Провести 1 успешный синтез в лабе", reward: 2500, done: false }
         ];
 
-        // СОСТОЯНИЕ ИГРЫ
         let player = JSON.parse(localStorage.getItem('codimin_player_state')) || {
             coins: 1500, stars: 10, lvl: 1, xp: 0, inventory: [], quests: QUESTS, lastSpin: 0
         };
@@ -461,7 +473,6 @@
             if(screenId === 'screen-quests') drawQuests();
         }
 
-        // ОТРИСОВКА МАГАЗИНА КЕЙСОВ
         function drawBoxes() {
             const container = document.getElementById('cases-box');
             container.innerHTML = "";
@@ -484,7 +495,6 @@
             });
         }
 
-        // АНИМАЦИЯ ОТКРЫТИЯ КЕЙСА
         function openBox(box) {
             if(player[box.currency] < box.cost) { alert("Не хватает средств!"); return; }
             player[box.currency] -= box.cost;
@@ -530,7 +540,6 @@
 
         function closeRollModal() { document.getElementById('roll-modal').classList.remove('active'); }
 
-        // ИНВЕНТАРЬ И УТИЛИЗАЦИЯ
         function drawInventory() {
             const grid = document.getElementById('inv-grid');
             grid.innerHTML = "";
@@ -560,7 +569,6 @@
             });
         }
 
-        // ЛАБОРАТОРИЯ СИНТЕЗА (АПГРЕЙД)
         function openItemSelector(slotName) {
             activeSelectionMode = slotName;
             document.getElementById('selector-overlay').classList.add('active');
@@ -621,7 +629,6 @@
             syncStorage();
         }
 
-        // ЕЖЕДНЕВНЫЙ СПИН
         function spinWheel() {
             let d = Date.now();
             if(d - player.lastSpin < 24*60*60*1000) { alert("Генератор еще перезаряжается!"); return; }
@@ -642,7 +649,7 @@
             }, 3600);
         }
 
-        // ИГРА CRASH (РАКЕТА)
+        // ИГРА CRASH (РАКЕТА) С ПОДКУРТКОЙ
         let crashState = { status: "idle", currentMult: 1.00, bet: 0, interval: null, crashPoint: 0 };
 
         function handleCrashAction() {
@@ -659,7 +666,20 @@
                 crashState.status = "flying";
                 crashState.bet = val;
                 crashState.currentMult = 1.00;
-                crashState.crashPoint = 1.0 + (Math.random() * 6.0); // Рандомный взрыв до 7х
+                document.getElementById('crash-mult').style.color = "#00ffcc";
+                
+                // АЛГОРИТМ ПОДКУРТКИ (House Edge)
+                let logicRoll = Math.random();
+                if(logicRoll < 0.30) {
+                    // 30% ШАНС: Моментальный слив (взрыв в самом начале от 1.01x до 1.15x)
+                    crashState.crashPoint = 1.01 + (Math.random() * 0.14);
+                } else if(logicRoll < 0.85) {
+                    // 55% ШАНС: Мелкий заманчивый множитель (от 1.15x до 1.80x)
+                    crashState.crashPoint = 1.15 + (Math.random() * 0.65);
+                } else {
+                    // ВСЕГО 15% ШАНС: Нормальный полет (от 1.80x до 4.50x)
+                    crashState.crashPoint = 1.80 + (Math.random() * 2.70);
+                }
                 
                 btn.innerText = "ЗАБРАТЬ";
                 btn.style.background = "linear-gradient(90deg, #4ade80, #22c55e)";
@@ -667,44 +687,42 @@
                 const rocket = document.getElementById('rocket-element');
                 
                 crashState.interval = setInterval(() => {
-                    crashState.currentMult += 0.04;
+                    crashState.currentMult += 0.03;
                     document.getElementById('crash-mult').innerText = crashState.currentMult.toFixed(2) + "x";
                     
-                    // Анимация полета ракеты
-                    let progress = (crashState.currentMult - 1) * 20;
+                    let progress = (crashState.currentMult - 1) * 25;
                     rocket.style.bottom = (20 + progress) + "px";
-                    rocket.style.left = (20 + progress * 1.5) + "px";
+                    rocket.style.left = (20 + progress * 1.3) + "px";
 
                     if(crashState.currentMult >= crashState.crashPoint) {
-                        // ВЗРЫВ!
+                        // БУМ! ВЗРЫВ!
                         clearInterval(crashState.interval);
                         crashState.status = "idle";
                         document.getElementById('crash-mult').innerText = "Crashed!💥";
                         document.getElementById('crash-mult').style.color = "#ff0055";
                         btn.innerText = "СТАРТ";
-                        btn.style.background = var(--btn-grad);
+                        btn.style.background = "linear-gradient(90deg, #ff416c, #ff4b2b)";
                         rocket.style.bottom = "20px"; rocket.style.left = "20px";
                     }
                 }, 100);
 
             } else if(crashState.status === "flying") {
-                // УСПЕШНЫЙ КЭШАУТ
+                // КЭШАУТ (ИГРОК УСПЕЛ)
                 clearInterval(crashState.interval);
                 let winAmt = Math.floor(crashState.bet * crashState.currentMult);
                 player.coins += winAmt;
-                alert(`Победа! Вы забрали ${winAmt} монет на множителе ${crashState.currentMult.toFixed(2)}x`);
+                alert(`Победа! Забрал ${winAmt} монет на ${crashState.currentMult.toFixed(2)}x`);
                 
                 crashState.status = "idle";
                 document.getElementById('crash-mult').innerText = "1.00x";
                 btn.innerText = "СТАРТ";
-                btn.style.background = var(--btn-grad);
+                btn.style.background = "linear-gradient(90deg, #ff416c, #ff4b2b)";
                 document.getElementById('rocket-element').style.bottom = "20px";
                 document.getElementById('rocket-element').style.left = "20px";
                 syncStorage();
             }
         }
 
-        // ОТРИСОВКА ЦЕНТРА ЗАДАНИЙ
         function drawQuests() {
             const container = document.getElementById('quests-list');
             container.innerHTML = "";
@@ -734,7 +752,7 @@
 
         function earnStars() { player.stars += 5; syncStorage(); }
 
-        // ЗАПУСК ИГРЫ
+        // ИНИЦИАЛИЗАЦИЯ
         drawBoxes();
         syncStorage();
     </script>
